@@ -1,6 +1,6 @@
 [package]
 name = "scim_v2"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 authors = ["Dan Gericke <dan@shiftcontrol.io>"]
 description = "A crate that provides utilities for working with the System for Cross-domain Identity Management (SCIM) version 2.0 protocol. (rfc7642, rfc7643, rfc7644)"
@@ -39,9 +39,9 @@ fluent-uri = { version = "0.4", optional = true }
 thiserror = "2.0"
 
 [dev-dependencies]
-proptest = "1.6"
+proptest = "1.11"
 pretty_assertions = "1.4"
-test-case = "3.3"
+test-case = "3.4"
 uuid = { version = "1", features = ["serde"] }
 
 [lib]
