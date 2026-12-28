@@ -107,6 +107,23 @@ use pretty_assertions::assert_eq;
 use super::*;
 
 #[test]
+fn parses_resource_type_json() {
+    let json = r#"{"name":"User","endpoint":"/Users","schema":"urn:ietf:params:scim:schemas:core:2.0:User"}"#;
+    let expected = ResourceType {
+        name: "User".to_string(),
+        endpoint: "/Users".to_string(),
+        schema: schema_urns::USER.to_string(),
+        ..Default::default()
+    };
+    assert_eq!(json.parse::<ResourceType>().unwrap(), expected);
+    assert_eq!(ResourceType::try_from(json).unwrap(), expected);
+    assert!(matches!(
+        "{".parse::<ResourceType>(),
+        Err(SCIMError::DeserializationError(_))
+    ));
+}
+
+#[test]
 fn resource_type_deserialization_user() {
     let json_data = r#"{
                 "schemas":

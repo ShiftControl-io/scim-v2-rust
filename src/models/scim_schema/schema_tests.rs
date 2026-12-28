@@ -1,5 +1,24 @@
 use super::*;
 
+#[test]
+fn parses_schema_json() {
+    let json = r#"{"id":"urn:ietf:params:scim:schemas:core:2.0:User","attributes":[],"meta":{}}"#;
+    let expected = Schema {
+        schemas: Vec::new(),
+        id: crate::schema_urns::USER.to_string(),
+        name: None,
+        description: None,
+        attributes: Vec::new(),
+        meta: Meta::default(),
+    };
+    assert_eq!(json.parse::<Schema>().unwrap(), expected);
+    assert_eq!(Schema::try_from(json).unwrap(), expected);
+    assert!(matches!(
+        "{".parse::<Schema>(),
+        Err(SCIMError::DeserializationError(_))
+    ));
+}
+
 /// RFC 7643 §7 — `id` MUST be specified; `schemas`, when present,
 /// must name this resource type; absent `schemas` is tolerated for
 /// `Schema` alone, after the RFC's own §8.7 representations.

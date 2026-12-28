@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use crate::utils::validation::{Validate, ValidationError};
 use serde::{Deserialize, Serialize};
 
@@ -40,6 +42,14 @@ pub struct EnterpriseUser {
     pub manager: Asserted<Manager>,
 }
 
+impl FromStr for EnterpriseUser {
+    type Err = SCIMError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+    }
+}
+
 /// Converts a JSON string into an `EnterpriseUser` struct.
 ///
 /// This method parses a JSON string into an `EnterpriseUser` object. Use
@@ -72,7 +82,7 @@ impl TryFrom<&str> for EnterpriseUser {
     type Error = SCIMError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+        value.parse()
     }
 }
 

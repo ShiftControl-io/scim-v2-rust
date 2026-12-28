@@ -151,6 +151,10 @@ fn authentication_schemes_null_collapses_and_reaches_validate() {
 fn schemas_round_trips() {
     let config = ServiceProviderConfig::try_from(RFC_S5_EXAMPLE)
         .expect("RFC 7643 §5 example must deserialize");
+    assert_eq!(
+        RFC_S5_EXAMPLE.parse::<ServiceProviderConfig>().unwrap(),
+        config
+    );
     assert_eq!(config.schemas, vec![schema_urns::SERVICE_PROVIDER_CONFIG]);
 
     let back = serde_json::to_value(&config).unwrap();
@@ -218,6 +222,10 @@ fn a_server_supporting_nothing_is_still_valid() {
 fn try_from_rejects_malformed_json() {
     assert!(ServiceProviderConfig::try_from("{").is_err());
     assert!(ServiceProviderConfig::try_from(r#"{"patch": 7}"#).is_err());
+    assert!(matches!(
+        "{".parse::<ServiceProviderConfig>(),
+        Err(SCIMError::DeserializationError(_))
+    ));
 }
 
 /// `Default` is the "supports nothing" config, which needs to be

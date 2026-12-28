@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.1.0
+
+- Parse JSON with `.parse()` for `EnterpriseUser`, `ResourceType`, `Schema`, and `ServiceProviderConfig`. Existing `TryFrom<&str>` calls still work and return the same errors.
+
 ## 1.0.0
 
 First stable release. The public API is covered by SemVer from here and

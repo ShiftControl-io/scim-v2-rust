@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use crate::utils::validation::{
     Validate, ValidationError, at_most_one_primary, require_schema_urn,
 };
@@ -131,6 +133,14 @@ pub struct Supported {
     pub supported: bool,
 }
 
+impl FromStr for ServiceProviderConfig {
+    type Err = SCIMError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+    }
+}
+
 /// Converts a JSON string into a `ServiceProviderConfig` struct.
 ///
 /// Use this method when an external source, such as a web request, sends
@@ -188,7 +198,7 @@ impl TryFrom<&str> for ServiceProviderConfig {
     type Error = SCIMError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+        value.parse()
     }
 }
 
