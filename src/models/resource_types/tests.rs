@@ -108,7 +108,12 @@ use super::*;
 
 #[test]
 fn parses_resource_type_json() {
-    let json = r#"{"name":"User","endpoint":"/Users","schema":"urn:ietf:params:scim:schemas:core:2.0:User"}"#;
+    let json = r#"{
+        "schemas": ["urn:ietf:params:scim:schemas:core:2.0:ResourceType"],
+        "name": "User",
+        "endpoint": "/Users",
+        "schema": "urn:ietf:params:scim:schemas:core:2.0:User"
+    }"#;
     let expected = ResourceType {
         name: "User".to_string(),
         endpoint: "/Users".to_string(),
