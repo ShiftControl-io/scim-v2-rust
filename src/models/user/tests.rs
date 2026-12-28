@@ -975,7 +975,8 @@ mod rfc7644_samples {
         let user: User = serde_json::from_str(raw).unwrap();
         assert!(
             user.schemas
-                .contains(&crate::schema_urns::ENTERPRISE_USER.to_string())
+                .iter()
+                .any(|schema| schema == crate::schema_urns::ENTERPRISE_USER)
         );
         assert_eq!(user.emails.len(), 1);
         assert_eq!(user.addresses.len(), 1);
