@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use crate::utils::validation::{Validate, ValidationError, require_schema_urn};
 use serde::{Deserialize, Serialize};
 
@@ -166,6 +168,14 @@ pub fn get_resource_types(
     Ok(resource_types)
 }
 
+impl FromStr for ResourceType {
+    type Err = SCIMError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+    }
+}
+
 /// Converts a JSON string into a `ResourceType` struct.
 ///
 /// Use this method when an external source, such as a web request, sends
@@ -213,7 +223,7 @@ impl TryFrom<&str> for ResourceType {
     type Error = SCIMError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+        value.parse()
     }
 }
 

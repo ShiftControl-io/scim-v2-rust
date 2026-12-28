@@ -55,7 +55,7 @@ jobs:
 
       - name: Verify generated filter parser
         run: |
-          cargo install lalrpop --version 0.23.1
+          cargo install lalrpop --version 0.23.2
           lalrpop src/filter_parser.lalrpop
           git diff --exit-code src/filter_parser.rs || {
             echo "::error::src/filter_parser.rs does not match regenerated output from src/filter_parser.lalrpop"
@@ -132,7 +132,7 @@ jobs:
       - uses: hecrj/setup-rust-action@110f36749599534ca96628b82f52ae67e5d95a3c # v2.0.1
         with:
           rust-version: stable
-      - uses: obi1kenobi/cargo-semver-checks-action@6b69fcf40e9b5fb17adeb57e4b6ecd020649a239 # v2.9
+      - uses: obi1kenobi/cargo-semver-checks-action@ca1782ea2c032f531b2c3fc696c447fa4962536d # v2.10
         with:
           feature-group: all-features
 
@@ -164,7 +164,7 @@ jobs:
           rust-version: stable
           components: llvm-tools-preview
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
         with:
           tool: cargo-llvm-cov
 

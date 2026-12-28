@@ -68,7 +68,7 @@ If you edit `src/filter_parser.lalrpop`, regenerate the parser and commit both
 files together:
 
 ```bash
-cargo install lalrpop --version 0.23.1
+cargo install lalrpop --version 0.23.2
 lalrpop src/filter_parser.lalrpop
 ```
 

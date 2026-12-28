@@ -1,6 +1,21 @@
 use super::*;
 use crate::Validate;
 
+#[test]
+fn parses_enterprise_user_json() {
+    let json = r#"{"employeeNumber":"1234"}"#;
+    let expected = EnterpriseUser {
+        employee_number: Asserted::set("1234".to_string()),
+        ..Default::default()
+    };
+    assert_eq!(json.parse::<EnterpriseUser>().unwrap(), expected);
+    assert_eq!(EnterpriseUser::try_from(json).unwrap(), expected);
+    assert!(matches!(
+        "{".parse::<EnterpriseUser>(),
+        Err(SCIMError::DeserializationError(_))
+    ));
+}
+
 /// Restored from `main`. Added as the fix for #48's review finding M-1,
 /// and removed by this PR's rewrite of the module — which raised coverage
 /// from 0% to 93% while deleting its only guard against the defect the

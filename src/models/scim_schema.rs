@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use serde::{Deserialize, Serialize};
 
 use crate::asserted::Asserted;
@@ -177,6 +179,14 @@ pub fn get_schemas(schema_names: Vec<&str>) -> Result<Vec<Schema>, SCIMError> {
     Ok(schemas)
 }
 
+impl FromStr for Schema {
+    type Err = SCIMError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+    }
+}
+
 /// Converts a JSON string into a `Schema` struct.
 ///
 /// Use this method when an external source, such as a web request, sends
@@ -304,7 +314,7 @@ impl TryFrom<&str> for Schema {
     type Error = SCIMError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        serde_json::from_str(value).map_err(SCIMError::DeserializationError)
+        value.parse()
     }
 }
 
